@@ -5,7 +5,7 @@
 3. `set -x` to access the saved log stream output environment variable ( `set +x` to disable )
 4. Save the `log stream names` for a given date.  
 ```
-STREAMS=$(aws logs describe-log-streams --log-group-name "/aws/lambda/hn-hired" | jq '.logStreams[].logStreamName'| grep -- 2018/09/04 | tr -d "\"")
+STREAMS=$(aws logs describe-log-streams --log-group-name "/aws/lambda/hn-hired" | jq '.logStreams[].logStreamName'| grep -i 2018/09/04 | tr -d "\"")
 
 ```
 4. Use the log stream names captured in `$STREAMS` along with a filter for `START` events and count all occurrences:
