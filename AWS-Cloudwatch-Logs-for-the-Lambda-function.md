@@ -6,7 +6,7 @@
 ```
 aws logs describe-log-streams --log-group-name "/aws/lambda/hn-hired" | jq '.logStreams[].logStreamName'| grep -- 2018/09/03 | sed 's/\$LATEST/\\$LATEST/'
 ```
-4. Use the log stream names captured in `$STREAM` along with a filter for `START` events and count all occurances:
+4. Use the log stream names captured in `$STREAM` along with a filter for `START` events and count all occurrences:
 ```
 aws logs filter-log-events --log-group-name "/aws/lambda/hn-hired" --log-stream-names '$STREAM GOES HERE' --filter-pattern START | jq '.events[].message' | wc -l
 ```
